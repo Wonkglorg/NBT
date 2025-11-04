@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -22,12 +23,9 @@ public class FilledMapFileHelper{
 	public final static Predicate<Path> MAP_NAME_FILTER = p -> MAP_NAME_PATTER.matcher(p.getFileName().toString()).matches();
 	
 	public static void convertToPng(Path sourceDir, Path outputDir, Predicate<Path> fileFilter) throws IOException {
-		getFilesFromDirectory(sourceDir, fileFilter)
-				.parallel()
-				.forEach(m -> FilledMap.saveDataAsPng(outputDir
-								.resolve(m.getFileName()
-										  .toString()
-										  .replace(".dat", ".png")),
+		getFilesFromDirectory(sourceDir, fileFilter).parallel().forEach(m -> FilledMap.saveDataAsPng(outputDir.resolve(m.getFileName()
+																														.toString()
+																														.replace(".dat", ".png")),
 				FilledMap.getPixelsFromFile(m),
 				-1));
 	}
@@ -61,7 +59,7 @@ public class FilledMapFileHelper{
 	 * @return
 	 */
 	public static Map<Path, FilledMap> fromDirectory(Path directory) throws IOException {
-		return fromDirectory(directory, MAP_NAME_FILTER);
+		return fromDirectory(directory, MAP_NAME_FILTER, true);
 	}
 	
 	/**
@@ -71,10 +69,17 @@ public class FilledMapFileHelper{
 	 * @param fileFilter
 	 * @return
 	 */
-	public static Map<Path, FilledMap> fromDirectory(Path directory, Predicate<Path> fileFilter) throws IOException {
+	public static Map<Path, FilledMap> fromDirectory(Path directory, Predicate<Path> fileFilter, boolean infereId) throws IOException {
 		return getFilesFromDirectory(directory, fileFilter).parallel().map(p -> {
 			try{
-				return java.util.Map.entry(p, new FilledMap(BinaryNbtHelpers.readCompound(p, COMPRESSION_TYPE)));
+				FilledMap map = new FilledMap(BinaryNbtHelpers.readCompound(p, COMPRESSION_TYPE));
+				if(infereId){
+					Matcher matcher = MAP_NAME_PATTER.matcher(p.getFileName().toString());
+					if(matcher.matches()){
+						map.setMapId(Integer.parseInt(matcher.group(1)));
+					}
+				}
+				return java.util.Map.entry(p, map);
 			} catch(Exception e){
 				System.err.println(e.getMessage());
 				return null;
