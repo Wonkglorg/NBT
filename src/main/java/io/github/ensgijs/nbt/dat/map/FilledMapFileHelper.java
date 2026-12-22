@@ -19,8 +19,8 @@ import java.util.stream.Stream;
  */
 public class FilledMapFileHelper{
 	
-	private static final Pattern MAP_NAME_PATTER = Pattern.compile("map_[0-9]+\\.dat");
-	public final static Predicate<Path> MAP_NAME_FILTER = p -> MAP_NAME_PATTER.matcher(p.getFileName().toString()).matches();
+	private static final Pattern MAP_NAME_PATTER = Pattern.compile("([0-9]+)\\.dat");
+	public static final Predicate<Path> MAP_NAME_FILTER = p -> MAP_NAME_PATTER.matcher(p.getFileName().toString()).matches();
 	
 	public static void convertToPng(Path sourceDir, Path outputDir, Predicate<Path> fileFilter) throws IOException {
 		getFilesFromDirectory(sourceDir, fileFilter).parallel().forEach(m -> FilledMap.saveDataAsPng(outputDir.resolve(m.getFileName()
@@ -81,7 +81,7 @@ public class FilledMapFileHelper{
 				}
 				return java.util.Map.entry(p, map);
 			} catch(Exception e){
-				System.err.println(e.getMessage());
+				e.printStackTrace();
 				return null;
 			}
 		}).filter(Objects::nonNull).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));

@@ -93,7 +93,7 @@ public enum FilledMapColor{
 	/**
 	 * 4 Multiplier values for brightness <a href="https://minecraft.wiki/w/Item_format/Maps">Minecraft Wiki</a>
 	 */
-	private static final int[] mul = new int[]{180, 220, 255, 135};
+	private static final int[] mul = {180, 220, 255, 135};
 	
 	static {
 		for(FilledMapColor mc : FilledMapColor.values()){

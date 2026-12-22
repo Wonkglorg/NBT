@@ -392,7 +392,7 @@ public class McaRegionFileTest extends McaTestCase {
 
 	public void testChunkInvalidCompressionType() {
 		assertThrowsException(() -> {
-			try (RandomAccessFile raf = new RandomAccessFile(getResourceFile("invalid_compression.dat"), "r")) {
+			try (RandomAccessFile raf = new RandomAccessFile(getResourceFile("invalid_compression.dat").toFile(), "r")) {
 				TerrainChunk c = new TerrainChunk(0);
 				c.deserialize(raf, LoadFlags.LOAD_ALL_DATA, 0, 0, 0);
 			}
@@ -401,7 +401,7 @@ public class McaRegionFileTest extends McaTestCase {
 
 	public void testChunkInvalidDataTag() {
 		assertThrowsException(() -> {
-			try (RandomAccessFile raf = new RandomAccessFile(getResourceFile("invalid_data_tag.dat"), "r")) {
+			try (RandomAccessFile raf = new RandomAccessFile(getResourceFile("invalid_data_tag.dat").toFile(), "r")) {
 				TerrainChunk c = new TerrainChunk(0);
 				c.deserialize(raf, LoadFlags.LOAD_ALL_DATA, 0, 0, 0);
 			}

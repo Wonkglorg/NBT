@@ -189,7 +189,6 @@ public class FilledMap implements VersionedDataContainer{
 	 *
 	 * @param file the path to the file
 	 * @return an array of pixels in the length of {@link FilledMap#IMAGE_HEIGHT} * {@link FilledMap#IMAGE_WIDTH}
-	 * @throws IOException
 	 */
 	public static byte[] getPixelsFromFile(Path file) {
 		NamedTag tag = null;

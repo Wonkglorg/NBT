@@ -23,7 +23,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_20_4() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_20_4").getPath())
+                .sourceRoot(getResourceFile("1_20_4").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(-3, -3, 0, 0));
@@ -59,7 +59,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocateAll_1_18_1() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_18_1").getPath())
+                .sourceRoot(getResourceFile("1_18_1").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertEquals(2, relocator.relocateAll(10, 10));
@@ -129,7 +129,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_17_1() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_17_1").getPath())
+                .sourceRoot(getResourceFile("1_17_1").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(-3, -2, 0, 0));
@@ -179,7 +179,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_16_5() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_16_5").getPath())
+                .sourceRoot(getResourceFile("1_16_5").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(0, -1, -1, 1));
@@ -220,7 +220,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocateAll_1_15_2() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_15_2").getPath())
+                .sourceRoot(getResourceFile("1_15_2").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertEquals(2, relocator.relocateAll(5, 5));
@@ -268,7 +268,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_14_4() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_14_4").getPath())
+                .sourceRoot(getResourceFile("1_14_4").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(-1, 0, 0, 0));
@@ -308,7 +308,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_13_2() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_13_2").getPath())
+                .sourceRoot(getResourceFile("1_13_2").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(-2, -2, 0, 0));
@@ -336,7 +336,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_13_1() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_13_1").getPath())
+                .sourceRoot(getResourceFile("1_13_1").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(2, 2, 0, 0));
@@ -362,7 +362,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_13_0() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_13_0").getPath())
+                .sourceRoot(getResourceFile("1_13_0").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(0, 0, 1, 1));
@@ -385,7 +385,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_12_2() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_12_2").getPath())
+                .sourceRoot(getResourceFile("1_12_2").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(0, 0, 1, 1));
@@ -411,7 +411,7 @@ public class RegionFileRelocatorTest extends McaTestCase {
     public void testRelocate_1_9_4() throws IOException {
         File outRoot = getNewTmpDirectory();
         RegionFileRelocator relocator = new RegionFileRelocator()
-                .sourceRoot(getResourceFile("1_9_4").getPath())
+                .sourceRoot(getResourceFile("1_9_4").toString())
                 .destinationRoot(outRoot.getPath())
                 .removeMoveChunkFlags(MoveChunkFlags.DISCARD_STRUCTURE_REFERENCES_OUTSIDE_REGION);
         assertTrue(relocator.relocate(2, -1, 0, 0));
